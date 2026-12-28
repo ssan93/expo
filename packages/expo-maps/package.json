@@ -13,7 +13,7 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/expo/expo.git",
-    "directory": "packages/expo-ui"
+    "directory": "packages/expo-maps"
   },
   "main": "build/index.js",
   "types": "build/index.d.ts",
