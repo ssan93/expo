@@ -4,6 +4,17 @@ import ExpoModulesCore
 import MapKit
 import SwiftUI
 
+/// A map item that stands for one feature drawn on the map, used as its selection tag.
+///
+/// `MKMapItem` instances compare equal when their placemark and name match, so two features drawn
+/// at the same coordinate would be mistaken for one another. Naming the item after the feature's
+/// kind and id keeps every tag unique.
+func featureMapItem(kind: String, id: String, coordinate: CLLocationCoordinate2D) -> MKMapItem {
+  let item = MKMapItem(placemark: MKPlacemark(coordinate: coordinate))
+  item.name = "expo-maps.\(kind).\(id)"
+  return item
+}
+
 struct Coordinate: Record {
   @Field var latitude: Double = 0
   @Field var longitude: Double = 0
@@ -29,7 +40,7 @@ struct MapMarker: Identifiable, Record {
   }
 
   var mapItem: MKMapItem {
-    MKMapItem(placemark: mkPlacemark)
+    featureMapItem(kind: "marker", id: id, coordinate: mkPlacemark.coordinate)
   }
 
   /// Returns true if the marker should display a monogram instead of a system image
@@ -94,7 +105,7 @@ struct MapAnnotation: Record, Identifiable {
   }
 
   var mapItem: MKMapItem {
-    MKMapItem(placemark: mkPlacemark)
+    featureMapItem(kind: "annotation", id: id, coordinate: mkPlacemark.coordinate)
   }
 }
 
@@ -163,7 +174,7 @@ struct ExpoAppleMapPolyline: Record, Identifiable {
   }
 
   var mapItem: MKMapItem {
-    MKMapItem(placemark: mkPlacemark)
+    featureMapItem(kind: "polyline", id: id, coordinate: mkPlacemark.coordinate)
   }
 }
 
@@ -188,7 +199,7 @@ struct Circle: Record, Identifiable {
   }
 
   var mapItem: MKMapItem {
-    MKMapItem(placemark: mkPlacemark)
+    featureMapItem(kind: "circle", id: id, coordinate: mkPlacemark.coordinate)
   }
 }
 
@@ -213,7 +224,7 @@ struct Polygon: Record, Identifiable {
   }
 
   var mapItem: MKMapItem {
-    MKMapItem(placemark: mkPlacemark)
+    featureMapItem(kind: "polygon", id: id, coordinate: mkPlacemark.coordinate)
   }
 }
 
